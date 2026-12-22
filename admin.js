@@ -214,7 +214,7 @@ schoolForm.addEventListener("submit", async (event) => {
   const schoolName = schoolNameInput.value.trim();
 
   if (!schoolName) {
-    showMessage(schoolMessage, "Please enter a school name.", true);
+    showMessage(schoolMessage, "Please enter a organization name.", true);
     return;
   }
 
@@ -222,7 +222,7 @@ schoolForm.addEventListener("submit", async (event) => {
 
   if (submitButton) submitButton.disabled = true;
 
-  showMessage(schoolMessage, "Registering school...");
+  showMessage(schoolMessage, "Registering organization...");
 
   try {
     // Create school document reference
@@ -268,7 +268,7 @@ schoolForm.addEventListener("submit", async (event) => {
 
     showMessage(
       schoolMessage,
-      `School registered successfully! School Code: ${schoolCode}`
+      `Organization registered successfully! School Code: ${schoolCode}`
     );
 
     schoolForm.reset();
@@ -351,7 +351,7 @@ function renderSchools(schools, codeBySchoolID) {
 
   if (schools.length === 0) {
     schoolsList.appendChild(
-      createTextElement("p", "No schools registered yet.")
+      createTextElement("p", "No organizations registered yet.")
     );
     return;
   }
@@ -361,17 +361,17 @@ function renderSchools(schools, codeBySchoolID) {
     const details = document.createElement("div");
 
     details.appendChild(
-      createTextElement("strong", school.schoolName || "Unnamed school")
+      createTextElement("strong", school.schoolName || "Unnamed organization")
     );
 
     details.appendChild(
-      createTextElement("p", `School ID: ${school.id}`)
+      createTextElement("p", `Organization ID: ${school.id}`)
     );
 
     details.appendChild(
       createTextElement(
         "p",
-        `School Code: ${codeBySchoolID[school.id] || "Not found"}`
+        `Organization Code: ${codeBySchoolID[school.id] || "Not found"}`
       )
     );
 
@@ -390,7 +390,7 @@ function renderTeachers(teachers, schools) {
 
   if (teachers.length === 0) {
     teachersList.appendChild(
-      createTextElement("p", "No teacher applications yet.")
+      createTextElement("p", "No educator applications yet.")
     );
     return;
   }
@@ -405,7 +405,7 @@ function renderTeachers(teachers, schools) {
     const details = document.createElement("div");
 
     details.appendChild(
-      createTextElement("strong", teacher.name || "Unnamed teacher")
+      createTextElement("strong", teacher.name || "Unnamed educator")
     );
     details.appendChild(
       createTextElement("p", `Email: ${teacher.email || "Not provided"}`)
@@ -450,7 +450,7 @@ function renderTeachers(teachers, schools) {
 // APPROVE OR REJECT TEACHER
 async function updateTeacherStatus(teacherUID, newStatus) {
   const action = newStatus === "approved" ? "approve" : "reject";
-  if (!confirm(`Are you sure you want to ${action} this teacher?`)) {
+  if (!confirm(`Are you sure you want to ${action} this educator?`)) {
     return;
   }
 
@@ -458,11 +458,11 @@ async function updateTeacherStatus(teacherUID, newStatus) {
     await updateDoc(doc(db, "teachers", teacherUID), {
       status: newStatus
     });
-    alert(`Teacher ${newStatus} successfully.`);
+    alert(`Educator ${newStatus} successfully.`);
     await loadDashboard();
   } catch (error) {
     console.error("Teacher update error:", error);
-    alert("Failed to update teacher: " + error.message);
+    alert("Failed to update educator: " + error.message);
   }
 }
 

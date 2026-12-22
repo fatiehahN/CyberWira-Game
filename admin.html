@@ -39,16 +39,16 @@
 
         <main>
             <h1>Admin Dashboard</h1>
-            <p>Manage schools and teacher registrations.</p>
+            <p>Manage Organizations and Educator registrations.</p>
 
             <section class="stats">
                 <div class="stat-card">
                     <h3 id="schoolCount">0</h3>
-                    <p>Registered Schools</p>
+                    <p>Registered Organizations</p>
                 </div>
                 <div class="stat-card">
                     <h3 id="teacherCount">0</h3>
-                    <p>Total Teachers</p>
+                    <p>Total Educators</p>
                 </div>
                 <div class="stat-card">
                     <h3 id="pendingCount">0</h3>
@@ -57,25 +57,25 @@
             </section>
 
             <section class="panel">
-                <h2>Register New School</h2>
+                <h2>Register New Organization</h2>
 
                 <form id="schoolForm">
                     <input type="text" id="schoolName"
                         placeholder="School Name" required>
 
-                    <button type="submit">Register School</button>
+                    <button type="submit">Register Organization</button>
                 </form>
 
                 <p id="schoolMessage"></p>
             </section>
 
             <section class="panel">
-                <h2>Registered Schools</h2>
+                <h2>Registered Organizations</h2>
                 <div id="schoolsList">Loading...</div>
             </section>
 
             <section class="panel">
-                <h2>Teacher Applications</h2>
+                <h2>Educator Applications</h2>
                 <div id="teachersList">Loading...</div>
             </section>
         </main>

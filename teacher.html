@@ -15,10 +15,13 @@
       text-align: center;
     }
 
-    .teacher-icon {
-      font-size: 55px;
-      margin-bottom: 20px;
-    }
+.teacher-icon img {
+    width: 240px;
+    height: 240px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
 
     .teacher-welcome h1 {
       font-size: clamp(30px, 5vw, 46px);
@@ -113,20 +116,20 @@
 
   <header class="site-header">
     <a class="brand" href="index.html">
-      <span class="brand-shield">⬟</span>
+      <img src="images/cyberwira-logo.png" alt="CyberWira Logo" class="brand-logo">
       <span class="brand-copy">
         <span class="brand-name">CYBER<span>WIRA</span></span>
         <span class="brand-subtitle">
           Cybersecurity Awareness &amp; Learning Portal
         </span>
       </span>
-      <span class="brand-tag">TEACHER PORTAL</span>
+      <span class="brand-tag">EDUCATOR PORTAL</span>
     </a>
 
     <nav class="main-nav">
       <a class="nav-link" href="index.html#game">🎮 Play Game</a>
       <a class="nav-link active" href="teacher.html">
-        📊 Teacher Dashboard
+        📊 Educator Dashboard
       </a>
     </nav>
   </header>
@@ -135,11 +138,13 @@
 
     <section class="teacher-welcome">
 
-      <div class="teacher-icon">🛡️</div>
+      <div class="teacher-icon">
+    <img src="images/cyberwira-logo.png" alt="CyberWira Logo">
+</div>
 
       <h1>
         Welcome to <span>CyberWira</span>
-        Teacher Portal
+        Educator Portal
       </h1>
 
       <p class="teacher-description">
@@ -150,11 +155,11 @@
 
       <div class="teacher-actions">
         <a href="teacher-login.html" class="teacher-btn primary">
-          Teacher Login
+          Educator Login
         </a>
 
         <a href="teacher-register.html" class="teacher-btn secondary">
-          Register as Teacher
+          Register as Educator
         </a>
       </div>
 
@@ -180,10 +185,10 @@
 
         <div class="teacher-feature">
           <div class="feature-icon">🏫</div>
-          <h3>School Monitoring</h3>
+          <h3>Organization Monitoring</h3>
           <p>
             Access student performance information
-            associated with your school.
+            associated with your organization.
           </p>
         </div>
 

@@ -17,19 +17,10 @@ if (embedUrl && !embedUrl.includes("PASTE_YOUR_ITCH_EMBED_URL_HERE")) {
 
 fullscreenButton.addEventListener("click", async () => {
   try {
-    // Target the wrapper container instead of the iframe directly
-    if (gameFrameWrap.requestFullscreen) {
-      await gameFrameWrap.requestFullscreen();
-    } else if (gameFrameWrap.webkitRequestFullscreen) { /* Safari */
-      await gameFrameWrap.webkitRequestFullscreen();
-    } else if (gameFrameWrap.msRequestFullscreen) { /* IE11 */
-      await gameFrameWrap.msRequestFullscreen();
-    } else {
-      alert("Fullscreen is not supported by this browser.");
-    }
+    await gameFrame.requestFullscreen();
   } catch (error) {
     console.error("Could not enter fullscreen:", error);
-    alert("Please use the fullscreen option inside the game if available.");
+    alert("Unable to enter fullscreen. Please try again.");
   }
 });
 

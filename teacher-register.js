@@ -20,6 +20,40 @@ const schoolNameInput = document.getElementById("schoolName");
 const schoolCodeInput = document.getElementById("schoolCode");
 const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirmPassword");
+const strengthBar = document.getElementById("strengthBar");
+const strengthText = document.getElementById("strengthText");
+
+// Password strength indicator
+passwordInput.addEventListener("input", () => {
+    const password = passwordInput.value;
+
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+    if (/[a-z]/.test(password) && /[A-Z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    const levels = [
+        { width: "0%", color: "#cbd5e1", text: "Not entered" },
+        { width: "20%", color: "#ef4444", text: "Very Weak" },
+        { width: "40%", color: "#f97316", text: "Weak" },
+        { width: "60%", color: "#eab308", text: "Moderate" },
+        { width: "80%", color: "#06b6d4", text: "Good" },
+        { width: "100%", color: "#16a34a", text: "Strong" }
+    ];
+
+    const level = password.length === 0
+        ? levels[0]
+        : levels[score];
+
+    strengthBar.style.width = level.width;
+    strengthBar.style.background = level.color;
+
+    strengthText.textContent =
+        "Password strength: " + level.text;
+});
 
 const submitButton = document.getElementById("registerButton");
 const message = document.getElementById("registerMessage");
@@ -48,10 +82,10 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  if (password.length < 6) {
-    showMessage("Password must contain at least 6 characters.", true);
+ if (password.length < 12) {
+    showMessage("Password must contain at least 12 characters.", true);
     return;
-  }
+}
 
   submitButton.disabled = true;
   showMessage("Submitting registration...");
@@ -66,7 +100,7 @@ try {
     console.log("School code document exists:", codeSnapshot.exists());
 
     if (!codeSnapshot.exists() || codeSnapshot.data().active !== true) {
-      throw new Error("Invalid or inactive school code.");
+      throw new Error("Invalid or inactive organization code.");
     }
 
     console.log("School code data:", codeSnapshot.data());
@@ -81,7 +115,7 @@ try {
 
     if (!schoolSnapshot.exists() ||
         schoolSnapshot.data().status !== "active") {
-      throw new Error("This school is not active.");
+      throw new Error("This organization is not active.");
     }
 
     console.log("School information:", schoolSnapshot.data());
@@ -91,7 +125,7 @@ try {
       schoolSnapshot.data().schoolName.trim().toLowerCase() !==
       schoolName.toLowerCase()
     ) {
-      throw new Error("School name does not match the school code.");
+      throw new Error("Organization name does not match the organization code.");
     }
 
     console.log("School validation successful!");

@@ -17,18 +17,14 @@
       box-shadow: 0 5px 25px rgba(0,0,0,0.07);
     }
 
-   .auth-container h1 {
-  margin-bottom: 8px;
-  color: #123b65;
-}
+    .auth-container h1 { margin-bottom: 8px; }
     .auth-subtitle { color: #64748b; margin-bottom: 28px; }
 
-.auth-form label {
-  display: block;
-  margin: 17px 0 7px;
-  font-weight: 600;
-  color: #123b65;
-}
+    .auth-form label {
+      display: block;
+      margin: 17px 0 7px;
+      font-weight: 600;
+    }
 
     .auth-form input {
       width: 100%;
@@ -58,17 +54,37 @@
       color: #64748b;
     }
 
-    .auth-footer a {
-  color: #08d9ed;
-  font-weight: 600;
-  text-decoration: none;
+    .auth-footer a { color: #123b65; font-weight: 600; }
+    .back-link { display: block; margin-top: 20px; text-align: center; }
+
+    /* Improve readability of login form */
+.auth-container h1 {
+    background: linear-gradient(90deg, #9333ea, #2563eb, #06b6d4, #9333ea);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
 }
 
-.auth-footer a:hover {
-  color: #bd67f5;
-  text-decoration: underline;
+.auth-form label {
+    background: linear-gradient(90deg,#9333ea, #2563eb, #06b6d4, #9333ea);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
 }
-    .back-link { display: block; margin-top: 20px; text-align: center; }
+
+.auth-form input {
+    color: #ffffff;
+}
+
+.auth-form input::placeholder {
+    color: #d1d5db;
+    opacity: 1;
+}
+
+
+
   </style>
 </head>
 
@@ -80,17 +96,17 @@
         <span class="brand-name">CYBER<span>WIRA</span></span>
         <span class="brand-subtitle">Cybersecurity Awareness &amp; Learning Portal</span>
       </span>
-      <span class="brand-tag">TEACHER PORTAL</span>
+      <span class="brand-tag">EDUCATOR PORTAL</span>
     </a>
     <nav class="main-nav">
       <a class="nav-link" href="index.html#game">🎮 Play Game</a>
-      <a class="nav-link active" href="teacher.html">📊 Teacher Portal</a>
+      <a class="nav-link active" href="teacher.html">📊 Educator Portal</a>
     </nav>
   </header>
 
   <main class="page-container">
     <section class="auth-container">
-      <h1>Teacher Login</h1>
+      <h1>Educator Login</h1>
       <p class="auth-subtitle">Sign in to access your CyberWira dashboard.</p>
 
       <form class="auth-form">
@@ -110,7 +126,7 @@
         <a href="teacher-register.html">Register here</a>
       </p>
 
-      <a class="back-link" href="teacher.html">← Back to Teacher Portal</a>
+      <a class="back-link" href="teacher.html">← Back to Educator Portal</a>
     </section>
   </main>
   <script type="module" src="teacher-login.js"></script>

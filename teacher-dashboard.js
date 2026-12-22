@@ -193,9 +193,9 @@ async function loadDashboard() {
     const passwordReuse = players.filter(
         player => player.level1?.usedSamePassword === true
     ).length;
-    const mfaMissed = players.filter(
-        player => player.level1?.mfaDefended === false
-    ).length;
+   // const mfaMissed = players.filter(
+      //  player => player.level1?.mfaDefended === false
+    //).length;
     const phishingMistakes = players.reduce(
         (total, player) =>
             total + (Number(player.level2?.wrongCount) || 0),
@@ -212,7 +212,7 @@ async function loadDashboard() {
 
     const weaknessData = {
         "Password Reuse": passwordReuse,
-        "Missed MFA": mfaMissed,
+       // "Missed MFA": mfaMissed,
         "Phishing Errors": phishingMistakes,
         "Shopping Errors": shoppingMistakes
     };
