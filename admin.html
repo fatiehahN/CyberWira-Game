@@ -9,78 +9,215 @@
 </head>
 <body>
 
+    <!-- ADMIN LOGIN -->
     <div class="login-container" id="loginSection">
         <div class="login-card">
-            <h1>CyberWira</h1>
-            <p>Administrator Portal</p>
+
+            <div class="login-brand">
+                <img src="images/cyberwira-logo.png" alt="CyberWira Logo">
+                <div>
+                    <h1>CYBERWIRA</h1>
+                    <span>3D DEFENDER</span>
+                </div>
+            </div>
+
+            <div class="login-heading">
+                <span class="section-tag">ADMINISTRATOR ACCESS</span>
+                <h2>Welcome Back</h2>
+                <p>Sign in to manage your CyberWira platform.</p>
+            </div>
 
             <form id="adminLoginForm">
-                <input type="email" id="adminEmail"
-                    placeholder="Admin Email" required>
 
-                <input type="password" id="adminPassword"
-                placeholder="Password" required>
+                <label for="adminEmail">Admin Email</label>
+                <input
+                    type="email"
+                    id="adminEmail"
+                    placeholder="Enter your admin email"
+                    required
+                >
 
-            <button type="button" id="forgotPasswordBtn" class="forgot-btn">
-                Forgot Password?
-            </button>
+                <label for="adminPassword">Password</label>
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter your password"
+                    required
+                >
 
-            <button type="submit">Login</button>
-            <p id="loginMessage"></p>
+                <button type="button" id="forgotPasswordBtn" class="forgot-btn">
+                    Forgot Password?
+                </button>
+
+                <button type="submit" class="login-btn">
+                    Login to Dashboard
+                    <span>→</span>
+                </button>
+
+                <p id="loginMessage" class="message"></p>
             </form>
+
+            <div class="login-footer">
+                <span class="status-dot"></span>
+                Secure Administrator Portal
+            </div>
+
         </div>
     </div>
 
+
+    <!-- ADMIN DASHBOARD -->
     <div id="dashboardSection" class="hidden">
-        <header>
-            <h2>CyberWira Admin</h2>
-            <button id="logoutBtn">Logout</button>
+
+        <header class="admin-header">
+
+            <div class="header-brand">
+                <img src="images/cyberwira-logo.png" alt="CyberWira Logo">
+                <div>
+                    <h2>CYBERWIRA</h2>
+                    <span>ADMINISTRATOR PORTAL</span>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <span class="admin-label">
+                    <span class="status-dot"></span>
+                    Administrator
+                </span>
+                <button id="logoutBtn">Logout ↗</button>
+            </div>
+
         </header>
 
-        <main>
-            <h1>Admin Dashboard</h1>
-            <p>Manage Organizations and Educator registrations.</p>
 
+        <main class="dashboard-main">
+
+            <div class="dashboard-heading">
+                <div>
+                    <span class="section-tag">SYSTEM MANAGEMENT</span>
+                    <h1>Admin Dashboard</h1>
+                    <p>Manage organizations and educator registrations.</p>
+                </div>
+
+                <div class="dashboard-status">
+                    <span class="status-dot"></span>
+                    Management Console
+                </div>
+            </div>
+
+
+            <!-- STATISTICS -->
             <section class="stats">
+
                 <div class="stat-card">
-                    <h3 id="schoolCount">0</h3>
-                    <p>Registered Organizations</p>
+                    <div class="stat-icon blue">⌂</div>
+                    <div>
+                        <p>Registered Organizations</p>
+                        <h3 id="schoolCount">0</h3>
+                    </div>
                 </div>
+
                 <div class="stat-card">
-                    <h3 id="teacherCount">0</h3>
-                    <p>Total Educators</p>
+                    <div class="stat-icon purple">♙</div>
+                    <div>
+                        <p>Total Educators</p>
+                        <h3 id="teacherCount">0</h3>
+                    </div>
                 </div>
+
                 <div class="stat-card">
-                    <h3 id="pendingCount">0</h3>
-                    <p>Pending Applications</p>
+                    <div class="stat-icon cyan">◷</div>
+                    <div>
+                        <p>Pending Applications</p>
+                        <h3 id="pendingCount">0</h3>
+                    </div>
                 </div>
+
             </section>
 
+
+            <!-- REGISTER ORGANIZATION -->
             <section class="panel">
-                <h2>Register New Organization</h2>
 
-                <form id="schoolForm">
-                    <input type="text" id="schoolName"
-                        placeholder="School Name" required>
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-tag">ORGANIZATION MANAGEMENT</span>
+                        <h2>Register New Organization</h2>
+                        <p>Create an organization and generate its registration code.</p>
+                    </div>
+                    <div class="panel-icon">＋</div>
+                </div>
 
-                    <button type="submit">Register Organization</button>
+                <form id="schoolForm" class="organization-form">
+
+                    <div class="form-field">
+                        <label for="schoolName">Organization Name</label>
+                        <input
+                            type="text"
+                            id="schoolName"
+                            placeholder="Enter school or organization name"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit">
+                        + Register Organization
+                    </button>
+
                 </form>
 
-                <p id="schoolMessage"></p>
+                <p id="schoolMessage" class="message"></p>
+
             </section>
 
+
+            <!-- REGISTERED ORGANIZATIONS -->
             <section class="panel">
-                <h2>Registered Organizations</h2>
-                <div id="schoolsList">Loading...</div>
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-tag">ORGANIZATION DIRECTORY</span>
+                        <h2>Registered Organizations</h2>
+                        <p>View organization details and registration codes.</p>
+                    </div>
+                    <div class="panel-icon">⌂</div>
+                </div>
+
+                <div id="schoolsList" class="data-list">
+                    Loading...
+                </div>
+
             </section>
 
+
+            <!-- EDUCATOR APPLICATIONS -->
             <section class="panel">
-                <h2>Educator Applications</h2>
-                <div id="teachersList">Loading...</div>
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-tag">ACCOUNT MANAGEMENT</span>
+                        <h2>Educator Applications</h2>
+                        <p>Review and manage educator registration requests.</p>
+                    </div>
+                    <div class="panel-icon">♙</div>
+                </div>
+
+                <div id="teachersList" class="data-list">
+                    Loading...
+                </div>
+
             </section>
+
+
+            <footer class="dashboard-footer">
+                <p>CYBERWIRA 3D DEFENDER</p>
+                <span>Administrator Management Console</span>
+            </footer>
+
         </main>
     </div>
 
     <script type="module" src="admin.js"></script>
+
 </body>
 </html>
